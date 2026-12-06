@@ -1,0 +1,229 @@
+:root {
+  --bg: #eef1f8;
+  --surface: #ffffff;
+  --ink: #191c3a;
+  --muted: #565b7e;
+  --line: #d0d6e8;
+  --accent: #d62a73;
+  --panel: #191c3a;
+  --kick: #ff4f93;
+  --snare: #f6c744;
+  --hat: #2dd4c8;
+  --synth: #9b8cff;
+  --font-display: 'Unbounded', 'Trebuchet MS', system-ui, sans-serif;
+  --font-body: 'Onest', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --radius: 10px;
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.75rem;
+}
+h1 { font-size: clamp(1.7rem, 4.2vw, 2.7rem); }
+h2 { font-size: clamp(1.25rem, 2.6vw, 1.6rem); }
+h3 { font-size: 1.05rem; font-weight: 500; }
+
+p { margin: 0 0 1rem; max-width: 65ch; }
+a { color: var(--accent); }
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.container {
+  width: min(1080px, 100% - 2.5rem);
+  margin-inline: auto;
+}
+
+.shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.shell > main { flex: 1; padding-bottom: 3rem; }
+
+/* Шапка */
+.site-header { border-bottom: 1px solid var(--line); background: var(--surface); }
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-block: 0.75rem;
+}
+.brand {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+}
+.nav { display: flex; gap: 1.25rem; }
+.nav a {
+  color: var(--muted);
+  text-decoration: none;
+  padding-block: 0.25rem;
+  border-bottom: 3px solid transparent;
+}
+.nav a:hover { color: var(--ink); }
+.nav a.active { color: var(--ink); border-bottom-color: var(--accent); }
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding-block: 1.25rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.site-footer p { margin: 0; }
+
+/* Секции */
+.hero { padding-block: 2.5rem 1rem; }
+.section { padding-block: 2rem 0.5rem; }
+.lead { font-size: 1.15rem; color: var(--muted); }
+.hint { color: var(--muted); margin-top: 1rem; }
+
+/* Кнопки */
+.btn {
+  display: inline-block;
+  font: inherit;
+  font-weight: 600;
+  padding: 0.6rem 1.2rem;
+  border-radius: var(--radius);
+  border: 2px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+}
+.btn--primary { background: var(--accent); color: #fff; }
+.btn--primary:hover { background: #b81f5f; }
+.btn--ghost-dark { border-color: var(--ink); color: var(--ink); background: transparent; }
+.btn--ghost-dark:hover { background: var(--ink); color: #fff; }
+.btn--play { background: var(--snare); color: var(--panel); min-width: 6.5rem; }
+.btn--play[aria-pressed='true'] { background: #fff; }
+.btn--ghost { border-color: rgba(255, 255, 255, 0.35); color: #fff; background: transparent; }
+.btn--ghost:hover { border-color: #fff; }
+
+/* Секвенсор */
+.sequencer {
+  background: var(--panel);
+  color: #fff;
+  border-radius: 14px;
+  padding: 1.25rem;
+  margin-block: 1.5rem;
+}
+.sequencer__bar {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+}
+.sequencer__tempo { display: flex; align-items: center; gap: 0.75rem; }
+.sequencer__tempo input { width: 10rem; accent-color: var(--kick); }
+.sequencer__tempo output { min-width: 5rem; font-variant-numeric: tabular-nums; }
+
+.sequencer__scroll { overflow-x: auto; padding-bottom: 0.25rem; }
+.sequencer__grid { min-width: 640px; display: grid; gap: 0.6rem; }
+.track { display: grid; grid-template-columns: 4.5rem 1fr; align-items: center; gap: 0.75rem; }
+.track__name { color: var(--track-color); font-weight: 600; }
+.track__steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem; }
+.track__group { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+
+.pad {
+  height: 2.6rem;
+  border: 0;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.09);
+  cursor: pointer;
+  transition: background 0.08s;
+}
+.sequencer--compact .pad { height: 2.2rem; }
+.pad:hover { background: rgba(255, 255, 255, 0.2); }
+.pad--on { background: var(--track-color); }
+.pad--on:hover { background: var(--track-color); filter: brightness(1.15); }
+.pad--now { outline: 2px solid #fff; outline-offset: -2px; }
+.pad--now:not(.pad--on) { background: rgba(255, 255, 255, 0.28); }
+.sequencer :focus-visible { outline-color: #fff; }
+
+/* Шаги создания трека */
+.steps { list-style: none; counter-reset: step; padding: 0; margin: 1.25rem 0 0; display: grid; gap: 1rem; }
+.steps li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 2.5rem 1fr;
+  column-gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+.steps li::before {
+  content: counter(step);
+  grid-row: span 2;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.4rem;
+  color: var(--accent);
+}
+.steps h3, .steps p { margin: 0; }
+
+/* Жанры */
+.filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0 1.5rem; }
+.chip {
+  font: inherit;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+.chip[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+.genre-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; }
+.genre-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1.1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--ink);
+  text-decoration: none;
+}
+.genre-card:hover { border-color: var(--accent); }
+.genre-card h3 { margin: 0; font-weight: 700; }
+.genre-card p { margin: 0; color: var(--muted); }
+.genre-card__bpm { margin-top: auto; padding-top: 0.5rem; font-weight: 600; color: var(--accent); }
+
+.ingredients { padding-left: 1.25rem; max-width: 65ch; margin-bottom: 1.5rem; }
+.ingredients li { margin-bottom: 0.5rem; }
+
+@media (max-width: 560px) {
+  .sequencer { padding: 1rem; }
+  .sequencer__tempo input { width: 7rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
